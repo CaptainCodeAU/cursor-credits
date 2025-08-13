@@ -8,3 +8,14 @@ wheels/
 
 # Virtual environments
 .venv
+
+# VSCode
+.vscode
+
+# Testing and coverage
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Allow .envrc to be committed
+!.envrc

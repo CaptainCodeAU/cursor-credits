@@ -1,11 +1,6 @@
 """Main module for cursor_credits."""
 
-from cursor_credits import hello
+# Re-export the main functions from cli for backward compatibility
+from .cli import run_check, main
 
-def main() -> None:
-    """Run the main application logic."""
-    message = hello()
-    print(message)
-
-if __name__ == "__main__":
-    main()
+__all__ = ["run_check", "main"]
