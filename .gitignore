@@ -19,3 +19,5 @@ htmlcov/
 
 # Allow .envrc to be committed
 !.envrc
+
+.DS_Store
