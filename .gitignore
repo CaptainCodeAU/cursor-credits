@@ -21,3 +21,4 @@ htmlcov/
 !.envrc
 
 .DS_Store
+.env
