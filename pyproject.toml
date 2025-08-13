@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cursor_credits"
+version = "0.1.0"
+description = "A fantastic Python project." # User should update this
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }, # User should update this
+]
+readme = "README.md"
+requires-python = ">=3.13, <3.14"
+license = { text = "MIT" } # Example license
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    # Add core runtime dependencies here
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "pytest",
+    "pytest-cov",
+    # Add other dev tools like type checkers (mypy, pyright) if desired
+]
+
+[project.urls]
+Homepage = "https://github.com/CaptainCodeAU/cursor_credits" # Optional: Update URL
+Repository = "https://github.com/CaptainCodeAU/cursor_credits" # Optional: Update URL
+
+# [project.scripts]
+# Example: Define console scripts if your package has executables
+my-cli = "cursor_credits.cli:main"
+
+# Use hatch to manage version based on __init__.py
+[tool.hatch.version]
+path = "src/cursor_credits/__init__.py"
+
+# Example Ruff configuration (adjust as needed)
+[tool.ruff]
+src = ["src", "tests"]
+line-length = 88
+indent-width = 4
+target-version = "py313" # e.g., py311
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "C", "B", "A", "RUF"] # Sensible defaults
+ignore = ["E501"] # Handled by formatter
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ruff.lint.isort]
+known-first-party = ["cursor_credits"]
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"] # Allow 'assert' in tests
+
+# Example Pytest configuration
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --cov=cursor_credits --cov-report=term-missing"
+testpaths = ["tests"]
+python_files = "test_*.py"
